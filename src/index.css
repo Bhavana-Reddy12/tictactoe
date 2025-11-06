@@ -1,0 +1,164 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Space Theme Colors */
+    --space-black: 0 0% 3%;
+    --space-dark: 0 0% 8%;
+    --star-white: 0 0% 95%;
+    --glow-white: 0 0% 100%;
+    
+    --background: 0 0% 3%;
+    --foreground: 0 0% 95%;
+
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 95%;
+
+    --primary: 0 0% 100%;
+    --primary-foreground: 0 0% 3%;
+
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 60%;
+
+    --accent: 0 0% 20%;
+    --accent-foreground: 0 0% 95%;
+
+    --border: 0 0% 25%;
+    --input: 0 0% 20%;
+    --ring: 0 0% 90%;
+
+    --radius: 0.75rem;
+    
+    /* Space Theme Variables */
+    --cell-glow: 0 0 20px rgba(255, 255, 255, 0.3);
+    --hover-glow: 0 0 30px rgba(255, 255, 255, 0.5);
+    --win-glow: 0 0 40px rgba(255, 255, 255, 0.8);
+    --star-color: white;
+    --component-bg-a1: rgba(255, 255, 255, 0.1);
+    --component-bg-a05: rgba(255, 255, 255, 0.05);
+    --component-bg-a02: rgba(255, 255, 255, 0.02);
+    --component-border-a3: rgba(255, 255, 255, 0.3);
+    --component-border-a2: rgba(255, 255, 255, 0.2);
+    --component-border-a1: rgba(255, 255, 255, 0.1);
+  }
+
+  .light {
+    --space-black: 0 0% 97%;
+    --space-dark: 0 0% 92%;
+    --star-white: 0 0% 5%;
+    --glow-white: 0 0% 0%;
+
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3%;
+
+    --card: 0 0% 92%;
+    --card-foreground: 0 0% 3%;
+
+    --primary: 0 0% 3%;
+    --primary-foreground: 0 0% 97%;
+
+    --secondary: 0 0% 85%;
+    --secondary-foreground: 0 0% 3%;
+
+    --muted: 0 0% 88%;
+    --muted-foreground: 0 0% 40%;
+
+    --accent: 0 0% 80%;
+    --accent-foreground: 0 0% 3%;
+
+    --border: 0 0% 75%;
+    --input: 0 0% 80%;
+    --ring: 0 0% 10%;
+
+    --cell-glow: 0 0 20px rgba(0, 0, 0, 0.2);
+    --hover-glow: 0 0 30px rgba(0, 0, 0, 0.3);
+    --win-glow: 0 0 40px rgba(0, 0, 0, 0.5);
+
+    --star-color: black;
+    --component-bg-a1: rgba(0, 0, 0, 0.05);
+    --component-bg-a05: rgba(0, 0, 0, 0.03);
+    --component-bg-a02: rgba(0, 0, 0, 0.02);
+    --component-border-a3: rgba(0, 0, 0, 0.2);
+    --component-border-a2: rgba(0, 0, 0, 0.15);
+    --component-border-a1: rgba(0, 0, 0, 0.1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+    overflow: hidden;
+  }
+}
+
+/* Starfield Animation */
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100px);
+  }
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: var(--star-color);
+  border-radius: 50%;
+  animation: twinkle 3s infinite;
+}
+
+.game-cell {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.game-cell:hover:not(.filled) {
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: var(--hover-glow);
+  transform: scale(1.02);
+}
+
+.game-cell.filled {
+  pointer-events: none;
+}
+
+.winning-cell {
+  background: rgba(255, 255, 255, 0.1) !important;
+  box-shadow: var(--win-glow) !important;
+}
